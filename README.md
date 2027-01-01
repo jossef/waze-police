@@ -1,6 +1,6 @@
 # Waze Police Coordinates Scraper
 
-A Python script that extracts police coordinates from the Waze Live Map API within specified regions in Israel.
+A Python script that extracts police coordinates from Waze's realtime server within specified regions in Israel.
 
 ## Prerequisites
 
@@ -33,7 +33,9 @@ A Python script that extracts police coordinates from the Waze Live Map API with
 
 ## Description
 
-The script fetches police coordinates from the Waze Live Map API within predefined regions in Israel. It uses the Waze API to retrieve alerts of type "POLICE" within specified geographic coordinates.
+The script fetches police coordinates from Waze's realtime server (`rt-xlb-il.waze.com`, the protocol the Waze mobile app speaks) within predefined regions in Israel. It registers an anonymous throwaway session (no account or API key needed), queries each region as a grid of smaller tiles (Waze thins out alerts for large map views), and keeps alerts of type "POLICE".
+
+The wire-format schema is in `waze_ref.proto` (credit to https://github.com/nicglazkov/highway-radar-sabre-plus, MIT); `waze_ref_pb2.py` is generated from it with `python -m grpc_tools.protoc -I. --python_out=. waze_ref.proto`.
 
 The coordinates are then stored in CSV files under the `data` directory, with each row containing the timestamp, latitude, and longitude of the police alert.
 
