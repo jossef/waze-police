@@ -2,9 +2,14 @@ name: Update
 on:
   schedule:
     - cron: '0 * * * *'
-
   push:
-    branches: [ master ]
+    branches:
+      - master
+  workflow_dispatch:
+
+concurrency:
+  group: cron
+  cancel-in-progress: true
 
 jobs:
   update:
